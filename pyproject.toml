@@ -4,16 +4,20 @@ version = "0.1.0"
 description = "Stock/crypto research agent built on the Claude Agent SDK via OpenRouter"
 requires-python = ">=3.11"
 dependencies = [
-    "claude-agent-sdk",
-    "httpx",
-    "python-dotenv",
+    "claude-agent-sdk>=0.2.171",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
     "pydantic>=2",
 ]
+
+[project.scripts]
+research-agent = "research_agent.__main__:main"
 
 [dependency-groups]
 dev = [
     "pytest",
     "pytest-asyncio",
+    "respx",
     "ruff",
 ]
 
@@ -34,7 +38,11 @@ select = ["E", "F", "I", "UP", "B", "ASYNC", "ANN"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]
 "scripts/**" = ["ANN"]
+"src/research_agent/agents/prompts.py" = ["E501"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: spends OpenRouter credit and calls real data sources"]
+addopts = "-m 'not live'"
 testpaths = ["tests"]
