@@ -47,6 +47,10 @@ def spike_options(
         "CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS": "1",
         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         "CLAUDE_CONFIG_DIR": str(config_dir),
+        # OpenRouter rejects a request whose worst-case cost (max_tokens x price) exceeds the
+        # account balance (HTTP 402). Claude Code asks for 64k output tokens by default;
+        # a research report never needs that, so cap it.
+        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "4096",
     }
     return ClaudeAgentOptions(
         model="sonnet",
